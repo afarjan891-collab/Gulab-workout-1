@@ -1,8 +1,8 @@
 /* Gulab Workout — service worker (100% offline app shell)
    सारे फ़ॉन्ट index.html के अंदर embedded हैं, इसलिए पहली बार खुलने के बाद
    ऐप बिना इंटरनेट के पूरा चलता है। सिर्फ Zoya का live/vision हिस्सा नेटवर्क माँगता है। */
-const CACHE = 'skwk-v3';
-const CRITICAL = ['./', 'index.html', 'manifest.json'];
+const CACHE = 'skwk-v4';
+const CRITICAL = ['./', 'index.html', './cyberops.html', 'manifest.json'];
 const OPTIONAL = ['icon-192.png', 'icon-512.png', 'icon-maskable.png'];
 
 self.addEventListener('install', (e) => {
