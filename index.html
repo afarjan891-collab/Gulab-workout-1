@@ -755,7 +755,7 @@ header .st>div{min-width:0}
 .ex-menu{position:fixed;z-index:115;width:220px;padding:10px;border-radius:18px;background:rgba(25,22,40,.97);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 48px rgba(0,0,0,.5);color:#fff;display:none;backdrop-filter:blur(20px)}
 .ex-menu.open{display:block;animation:calFade .15s ease}
 .ex-menu .em-title{font-size:12px;color:#aeb4c7;padding:3px 7px 8px}
-.ex-menu .em-coming{width:100%;margin:7px 0;padding:11px 12px;border:1px solid var(--rim);border-radius:12px;background:var(--theme-control);color:var(--mut);font:inherit;font-size:12px;font-weight:800;letter-spacing:.12em;text-align:center;opacity:.82;cursor:default}
+.ex-menu .em-coming{width:100%;margin:7px 0;padding:11px 12px;border:1px solid var(--rim);border-radius:12px;background:var(--theme-control);color:var(--mut);font:inherit;font-size:12px;font-weight:800;letter-spacing:.12em;text-align:center;cursor:pointer}
 .ex-menu .em-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 4px;font-size:12px}
 .ex-menu .em-row button,.ex-menu .em-move button{min-width:34px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff}
 .ex-menu .em-row b{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
@@ -902,7 +902,7 @@ body.nova-math-mode> :not(#novaMathMode){display:none!important}body.nova-math-m
     <div><small>Sets</small><b id="sets">0/0</b></div>
   </div>
   <div class="hd-grp">
-    <button class="mu nxa-launch" id="novaXAppBtn" type="button" aria-label="Math Studio" title="Math Studio">𝑿</button>
+    <button class="mu gw-term" id="cyberOpenBtn" type="button" aria-label="CyberOps terminal" title="CyberOps-2D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l6 5-6 5M13 18h7"/></svg></button>
     <button class="mu mn-b" id="mnBtn" type="button" aria-label="Menu" title="Menu" aria-haspopup="menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.7" fill="currentColor" stroke="none"/></svg>
     </button>
@@ -2944,8 +2944,8 @@ if("serviceWorker" in navigator){
  function applyExConfig(){var cfg=readExConfig();S.ex.forEach(function(e){var c=cfg[e.n];if(!c)return;if(c.ns){e.ns=Math.max(1,Math.min(20,+c.ns||e.ns));while(e.s.length<e.ns)e.s.push({v:'',d:0});while(e.s.length>e.ns)e.s.pop()}if(c.df){e.df=Math.max(1,Math.min(500,+c.df||e.df));e.t=e.df+' '+(e.u==='sec'?'sec':'reps')}})}
  function applyExerciseOrder(){try{var order=JSON.parse(localStorage.getItem('skwk_order')||'[]');if(!order.length)return;var pos={};order.forEach(function(n,i){pos[n]=i});S.ex.sort(function(a,b){var ai=Object.prototype.hasOwnProperty.call(pos,a.n)?pos[a.n]:99999,bi=Object.prototype.hasOwnProperty.call(pos,b.n)?pos[b.n]:99999;return ai-bi})}catch(e){}}
  var oldBuildForConfig=build;build=function(q){oldBuildForConfig(q);applyExConfig();applyExerciseOrder();S.lk=null;render()};
- var menu=document.createElement('div');menu.className='ex-menu';menu.id='exMenu';menu.innerHTML='<div class="em-title" id="emTitle">Exercise options</div><div class="em-row"><span>Sets</span><button data-change="sets" data-delta="-1">−</button><b id="emSets">1</b><button data-change="sets" data-delta="1">+</button></div><div class="em-row"><span>Reps</span><button data-change="reps" data-delta="-1">−</button><b id="emReps">30</b><button data-change="reps" data-delta="1">+</button></div><button class="em-coming" type="button" disabled>COMING SOON</button><div class="em-move"><button data-move="up">↑ Move up</button><button data-move="down">↓ Move down</button></div>';
- document.body.appendChild(menu);var menuIndex=-1;
+ var menu=document.createElement('div');menu.className='ex-menu';menu.id='exMenu';menu.innerHTML='<div class="em-title" id="emTitle">Exercise options</div><div class="em-row"><span>Sets</span><button data-change="sets" data-delta="-1">−</button><b id="emSets">1</b><button data-change="sets" data-delta="1">+</button></div><div class="em-row"><span>Reps</span><button data-change="reps" data-delta="-1">−</button><b id="emReps">30</b><button data-change="reps" data-delta="1">+</button></div><button class="em-coming" id="novaXAppBtn" type="button">𝑿 Math Studio</button><div class="em-move"><button data-move="up">↑ Move up</button><button data-move="down">↓ Move down</button></div>';
+ document.body.appendChild(menu);var menuIndex=-1;menu.querySelector('#novaXAppBtn').addEventListener('click',function(){menu.classList.remove('open')});
  function closeExMenu(){menu.classList.remove('open');menuIndex=-1}
  $('list').addEventListener('click',function(e){var timerBtn=e.target.closest('[data-extimer]');if(timerBtn){e.preventDefault();e.stopPropagation();tmOpen(timerBtn);return;}var b=e.target.closest('[data-exmenu]');if(!b)return;e.preventDefault();e.stopPropagation();menuIndex=+b.dataset.exmenu;var ex=S.ex[menuIndex];if(!ex)return;$('emTitle').textContent=ex.n;$('emSets').textContent=ex.ns;$('emReps').textContent=ex.df;var r=b.getBoundingClientRect();menu.style.left=Math.max(10,Math.min(innerWidth-230,r.right-220))+'px';menu.style.top=Math.min(innerHeight-255,r.bottom+7)+'px';menu.classList.add('open')});
  document.addEventListener('pointerdown',function(e){if(menu.classList.contains('open')&&!menu.contains(e.target)&&!e.target.closest('[data-exmenu]'))closeExMenu()});
@@ -3379,6 +3379,29 @@ function gwLock(){
  }
  document.getElementById("list").addEventListener("click",function(ev){var t=ev.target;if(t.tagName==="INPUT"&&t.dataset.j!==undefined&&!t.disabled){t.blur();open(t)}});
  setTimeout(function(){S.lk=null;render()},0);
+})();
+</script>
+<style id="gw-cyber-css">
+.hd-grp .gw-term{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--acc);background:radial-gradient(circle at 35% 28%,rgba(var(--acc-rgb),.95),rgba(var(--acc-rgb),.3) 70%);color:#fff;animation:gwTermGlow 2.4s ease-in-out infinite}
+.gw-term svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes gwTermGlow{0%,100%{box-shadow:0 0 7px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 18px var(--glow),0 0 5px var(--acc),inset 0 1px 0 rgba(255,255,255,.35)}}
+@media(prefers-reduced-motion:reduce){.hd-grp .gw-term{animation:none}}
+#cyberModal{display:none;position:fixed;inset:0;z-index:2147483000;background:#060b10;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#cyberModal.open{display:flex}
+#cyberClose{align-self:flex-start;margin:6px;padding:7px 14px;border:1px solid #13303a;border-radius:8px;background:#0a1620;color:#00f0ff;font:inherit}
+#cyberHost{flex:1;min-height:0}#cyberHost iframe{width:100%;height:100%;border:0;display:block}
+</style>
+<div id="cyberModal" role="dialog" aria-label="CyberOps-2D"><button type="button" id="cyberClose">← Workout</button><div id="cyberHost"></div></div>
+<script>
+(function(){
+ var btn=document.getElementById('cyberOpenBtn'),box=document.getElementById('cyberModal'),host=document.getElementById('cyberHost'),old='';
+ btn.addEventListener('click',function(){
+  try{if(typeof stopLive==='function')stopLive()}catch(e){}
+  try{if(typeof stopMonitor==='function')stopMonitor()}catch(e){}
+  var f=document.createElement('iframe');f.title='CyberOps-2D';f.src='./cyberops.html';
+  host.replaceChildren(f);box.classList.add('open');old=document.body.style.overflow;document.body.style.overflow='hidden';
+ });
+ document.getElementById('cyberClose').addEventListener('click',function(){host.replaceChildren();box.classList.remove('open');document.body.style.overflow=old});
 })();
 </script>
 </body>
